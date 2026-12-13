@@ -1,4 +1,4 @@
-# narwhallice for Windows
+# Narwhallice for Windows
 
 **Create instrumental music locally on Windows from a text description — with no Python, no cloud account, live GPU & memory telemetry, atomic album tagging, and a built-in MCP Operator Seat for AI agents.**
 
