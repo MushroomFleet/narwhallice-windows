@@ -1,4 +1,4 @@
-# Narwhallice for Windows
+# narwhallice for Windows
 
 **Create instrumental music locally on Windows from a text description — with no Python, no cloud account, live GPU & memory telemetry, atomic album tagging, and a built-in MCP Operator Seat for AI agents.**
 
@@ -14,8 +14,9 @@
 - **No Python or runtime setup:** The native Vulkan/CPU inference engine and Microsoft VC++/OpenMP runtime DLLs ship inside the installer — no virtual environments, conda, CUDA toolkit, or separate redistributables required.
 - **Universal Vulkan GPU + automatic CPU fallback:** Automatically detects and prioritizes your discrete or integrated GPU (Intel Arc, AMD Radeon, or NVIDIA GeForce) via Vulkan, falls back cleanly to CPU if no Vulkan GPU is present, and lets you switch or re-scan compute devices anytime in **⚙ Settings**.
 - **Live `0% → 100%` generation progress & Hardware PerfMon:** Watch real-time synthesis phases (`Planning` → `Composing` → `Diffusion` → `Decoding` → `Saving`), chunk-by-chunk rendered seconds, synthesis windows, and rolling ETA alongside a clickable top-bar GPU/RAM telemetry badge, per-app GPU contention alerts (identifying competing apps including WebView2 hosts), and `±N%` pace deltas compared to your fastest prior runs.
+- **Music Library tab, Album Gallery, Playlists & Persistent Player Bar:** Browse albums as color-coded cover cards, play tracks continuously across all tabs via a shared bottom **Player Bar** (Previous, Play/Pause, Next, Repeat `Off` / `All` / `Single`, Seek, Volume/Mute, `+ Playlist`), build custom ordered **Playlists** across multiple albums, and export an entire album or playlist as numbered lossless **WAV** or **FLAC** files straight into your Windows **Music** folder (`Music\<Album Name>\`) in one click.
 - **Atomic tags & collapsible albums:** Organize tracks with Gmail-style atomic tags into collapsible albums (multi-tagged songs appear in every matching album), filter with `All (AND)` / `Any (OR)` / `Untagged`, and manage tags from the dedicated **Tag Manager** tab without ever corrupting sibling tags.
-- **Built-in MCP Operator Seat:** Let MCP-compatible agents (Antigravity, Claude Desktop, Cursor, Codex, and more) write prompts with their own skills, generate tracks, monitor live hardware telemetry and generation progress, manage tags/albums, and export audio through a windowless stdio bridge — with 1-click config copy, instant token reset, destructive-action guardrails, and live UI mirroring.
+- **Built-in MCP Operator Seat & ACE-Flash structure tooling:** Let MCP-compatible agents (Antigravity, Claude Desktop, Cursor, Codex, and more) write prompts with their own skills, read built-in ACE-Flash prompt-structuring guidance, convert single prompts or 10-track album markdown files deterministically, generate tracks, monitor live hardware telemetry and generation progress, manage tags/albums, and export audio through a windowless stdio bridge — with 1-click config copy, instant token reset, destructive-action guardrails, and live UI mirroring.
 - **Lossless export:** Save finished tracks as uncompressed 16-bit 48 kHz stereo **WAV** or lossless **FLAC** with Windows-safe filenames (zero GPL/LGPL encoders bundled).
 
 ---
@@ -58,22 +59,23 @@ When you launch **narwhallice** for the first time, the setup screen displays yo
 
 ## Using the Studio
 
-**narwhallice** is organized into three top-bar views — **Studio**, **Tag Manager**, and **MCP Seat** — so you can switch tabs without interrupting active audio playback or losing your draft prompt.
+**narwhallice** is organized into four top-bar views — **Studio**, **Library**, **Tag Manager**, and **MCP Seat** — with a persistent bottom **Player Bar** so your music keeps playing uninterrupted as you switch tabs or write new prompts.
 
 ### 1. Composing & Generating Music
 
 In the **Studio** tab, use the left **Compose** panel:
 
-1. **Describe the music** (1–2,000 characters): Specify style, instrumentation, mood, and tempo — or click one of the four built-in genre starter presets to get started quickly. *(narwhallice generates instrumental music only; lyrics and vocals are excluded by design.)*
-2. **Choose track length:** Drag the slider from **10 seconds to 10 minutes** in 5-second steps. A live **synthesis window** indicator next to the slider shows whether your track fits in a single window (`≤ 30 s`, fastest) or spans multiple overlapping windows. On 16 GB-class PCs, an advisory also appears for longer tracks.
-3. **Choose a Seed:** Keep **Random** for a fresh take each time, or pick **Fixed** (`0` to `4294967295`) to reproduce a track or test small prompt tweaks.
-4. **Advanced controls (optional):** Expand **Advanced** to adjust:
+1. **Describe the music** (up to **4,096 Unicode code points** combined across caption and optional section tags): Specify style, instrumentation, mood, and tempo — or click one of the four built-in genre starter presets to get started quickly. A live code-point counter warns as you approach the limit without ever silently cutting off your prompt. *(narwhallice generates instrumental music only; sung lyrics and vocals are excluded by design.)*
+2. **Optional Musical cues & structure:** Expand **Musical cues & structure** to specify **BPM** (`30`–`300`), **Key / Scale**, **Time signature**, or an optional tags-only **Section structure (`Lyric` slot)** (bracketed markers like `[Intro]`, `[Verse]`, `[Chorus]`, `[Outro]` with zero sung words, keeping generation strictly instrumental while letting you run A/B structure experiments).
+3. **Choose track length:** Drag the slider from **10 seconds to 10 minutes** in 5-second steps. A live **synthesis window** indicator next to the slider shows whether your track fits in a single window (`≤ 30 s`, fastest) or spans multiple overlapping windows. On 16 GB-class PCs, an advisory also appears for longer tracks.
+4. **Choose a Seed:** Keep **Random** for a fresh take each time, or pick **Fixed** (`0` to `4294967295`) to reproduce a track or test small prompt tweaks.
+5. **Advanced controls (optional):** Expand **Advanced** to adjust:
    - **Loop depth** (`1`–`3`): iterative passes through the model's shared core
    - **Diffusion steps** (`1`–`50`)
    - **Sampler:** `ab3` or `euler`
    - **Pre-audio score planning:** optional toggle before audio synthesis
    - **Reset to defaults:** one-click return to baseline settings
-5. Press **Generate** (or `Ctrl+Enter`). While generating, an inline **Generation Progress Card** shows:
+6. Press **Generate** (or `Ctrl+Enter`). While generating, an inline **Generation Progress Card** shows:
    - Live synthesis phase (`Preparing` → `Loading weights` → `Planning` → `Composing` → `Diffusion` → `Decoding audio` → `Saving`) and current synthesis window (`Window k/N`)
    - Determinate `0% → 100%` progress bar, decoded audio seconds rendered vs. target duration, elapsed time, and rolling **ETA**
    - Live **Engine GPU % vs. Other apps GPU %** and system RAM usage
@@ -84,11 +86,20 @@ In the **Studio** tab, use the left **Compose** panel:
 
 Every generated track is saved locally in your library along with the exact prompt, seed, compute backend, and synthesis parameters that produced it:
 
-- **Listen & scrub:** Click any track to open the **Song Detail** pane with built-in audio playback, seek bar, and volume control.
+- **Listen, scrub & add to playlists:** Click any track to open the **Song Detail** pane with synchronized **Play / Pause** controls wired to the shared bottom **Player Bar** (so two tracks never overlap) and a **`+ Playlist`** menu to drop tracks into any custom playlist.
 - **Rename inline:** Click the track title to edit and save a custom name (1–120 characters).
-- **Use these settings:** Load a saved song's exact prompt, duration, fixed seed, and advanced parameters back into **Compose** to reproduce or vary it.
+- **Use these settings:** Load a saved song's exact prompt, musical cues, optional section tags, duration, fixed seed, and advanced parameters back into **Compose** to reproduce or vary it.
 - **Export WAV / FLAC:** Save any completed track as uncompressed 16-bit 48 kHz stereo **WAV** or lossless **FLAC** via the native Windows save dialog with Windows-safe default filenames. Exports write atomically so incomplete files never appear at the destination.
 - **Show in File Explorer & Delete:** Reveal saved or exported audio directly in File Explorer, or remove unwanted tracks using a two-step confirmation so accidental clicks never delete music.
+
+### 2b. Music Library Tab (Album Gallery, Playlists, Player Bar & Batch Export)
+
+Switch to the **Library** tab for dedicated listening, playlist curation, and one-click album export:
+
+- **Album Gallery:** Displays every atomic-tag album (plus **Untagged**) as a color-coded generative cover card with track count, total duration, quick **▶ Play**, and a per-album **Export ▾** menu. Click any card to open **Album Detail** with chronological Track `01..N` ordering (or sort by Newest / Title A–Z), **▶ Play Album**, **+ Add album to playlist**, **Export Album ▾**, and **Open in Studio ↗**.
+- **Ordered Custom Playlists:** Switch to **Playlists** inside **Library** to create custom multi-album mixes (independent from atomic tags — deleting a playlist never deletes your songs). Rename playlists inline, pick from 8 color swatches, reorder tracks with **↑ / ↓**, or remove individual tracks. Add single tracks or full albums via **`+ Playlist`** from Albums, Studio, or the Player Bar.
+- **Persistent Bottom Player Bar:** Stays docked across all four tabs whenever audio is loaded, offering **⏮ Previous** (restarts the track after 3 seconds, or jumps back), **▶ Play / ⏸ Pause**, **⏭ Next**, **Repeat** cycling (`↻ Off` → `↻ All` album/playlist loop → `↻ 1` single-track loop), interactive scrub bar, volume/mute, **`+ Playlist`**, and `Alt+←` / `Alt+→` track-skip shortcuts.
+- **One-Click Album & Playlist Export:** Click **Export ▾** on any album or playlist to choose **Export WAV** or **Export FLAC** straight into `%USERPROFILE%\Music\<Album Name>\` (or **Choose folder…** to pick another destination). Tracks are saved atomically as zero-padded files (`01 - Track Title.flac`), existing files are safely preserved with `(2)` auto-numbering, live progress shows while encoding, and **Show in File Explorer** opens the exported album folder immediately.
 
 ### 3. Atomic Tags, Collapsible Albums & Tag Manager
 
@@ -160,21 +171,23 @@ Local GPU music generation is sensitive to competing 3D/WebGL apps, browser tabs
 
 > **How the windowless bridge works:** Your MCP harness launches the installed **narwhallice.exe** binary with `--mcp-bridge`. In bridge mode, it runs strictly as a lightweight headless stdio process — **no extra window, no console flash, no taskbar icon, and no Node/Python runtime needed** — forwarding authenticated MCP JSON-RPC 2.0 requests to your running **narwhallice** app over local loopback. Keep **narwhallice** open with **MCP Operator Seat** enabled whenever an agent is using it.
 
-### What Connected Agents Can Do (32 Built-In Tools)
+### What Connected Agents Can Do (45 Built-In Tools + Built-In Guidance Resource)
 
-Every interactive control in **narwhallice** is available as a typed MCP tool, and agent actions mirror live in the app window so you can watch the studio update in real time:
+Every interactive control in **narwhallice** is available as a typed MCP tool, plus a built-in **`narwhallice://guidance/ace-flash-structure`** MCP resource explaining ACE-Flash section structuring, and agent actions mirror live in the app window so you can watch the studio update in real time:
 
-- **Status, Telemetry, Settings & Engine:** Inspect seat/engine/system readiness, live hardware PerfMon metrics (`perf`) and active `generationProgress`, detected compute devices, read or update Settings (`activeModel`, `memSaver`, `threads`, `backend`, `device`), check/download/cancel models, restart the engine, inspect engine logs, and open the data folder.
-- **Compose & Non-Blocking Generation:** Mirror parameters or built-in genre presets into the live Compose panel, start generation (`generate_song`, with optional `tags` auto-registered in Tag Manager), cancel a running generation, and await completion with `wait_for_song` (returning live progress and active bottleneck alerts on poll timeout, or optional inline `wait: true` for short clips) so long local renders never trigger MCP client tool timeouts.
-- **Library, Albums & Export:** List and filter songs (`AND` / `OR` / `Untagged` + text search), read collapsible album groupings, inspect track metadata and audio paths, rename songs, recall song settings into Compose, reveal files in File Explorer, and export lossless **WAV** or **FLAC** files.
-- **Atomic Tags & Live UI Navigation:** List, create, rename, recolor, attach, and detach atomic tags; switch tabs (`Studio` / `Tag Manager` / `MCP Seat`), toggle `Albums` vs. `All Songs`, apply Library filters, and select tracks live.
+- **Status, Telemetry, Settings & Engine:** Inspect seat/engine/system readiness, live hardware PerfMon metrics (`perf`) and active `generationProgress`, detected compute devices, ACE structure seat defaults, read or update Settings (`activeModel`, `memSaver`, `threads`, `backend`, `device`), check/download/cancel models, restart the engine, inspect engine logs, and open the data folder.
+- **ACE-Flash Structure & Endless-Album Conversion:** Read built-in structuring guidance (`get_ace_structure_guidance` or MCP resource `narwhallice://guidance/ace-flash-structure`), deterministically convert single prompts (`convert_ace_structure`) or 10-track album markdown plans (`convert_endless_album` with `fixed`, `per_track`, or `spread` duration strategies) while preserving your original description verbatim, enforcing strict karaoke defaults (with optional textural voice cues inside bracket tags), and fitting within the exact 4,096 code-point limit. Configure **ACE structure conversion** (`Off` / `Guidance` / `Auto`), default placement (`caption_prefix`, `lyric_skeleton`, or `structure_line`), and default album target duration right inside the **MCP Seat** tab.
+- **Compose & Non-Blocking Generation:** Mirror parameters, musical cues (`bpm`, `keyscale`, `timesignature`, tags-only `lyrics`), or built-in genre presets into the live Compose panel, start generation (`generate_song`, with optional `tags` auto-registered in Tag Manager), cancel a running generation, and await completion with `wait_for_song` (returning live progress and active bottleneck alerts on poll timeout, or optional inline `wait: true` for short clips) so long local renders never trigger MCP client tool timeouts.
+- **Library, Albums, Playlists, Playback & Batch Export:** List and filter songs (`AND` / `OR` / `Untagged` + text search), read collapsible album groupings, create/rename/recolor/reorder/delete ordered playlists (`list_playlists`, `create_playlist`, `update_playlist`, `add_to_playlist`, `remove_from_playlist`, `delete_playlist`), batch-export entire albums or playlists (`export_album`, `export_playlist`) as numbered WAV/FLAC files straight into your Music folder, control the bottom Player Bar live (`control_playback`), inspect track metadata, rename songs, recall song settings, reveal files in File Explorer, and export single **WAV** or **FLAC** files.
+- **Atomic Tags & Live UI Navigation:** List, create, rename, recolor, attach, and detach atomic tags; switch tabs (`Studio` / `Library` / `Tag Manager` / `MCP Seat`), jump directly to any Album or Playlist, toggle `Albums` vs. `All Songs`, apply Library filters, and select tracks live.
 
 ### Example Prompts to Give Your AI Agent
 
 Once connected, try asking your agent:
 
 - *"Check narwhallice seat status and tell me which GPU backend, model, and live GPU/RAM load are active."*
-- *"Compose a 30-second dreamy synthwave track with analog arpeggios and gated drums, tag it under 'Synthwave' and 'Night Drive', wait for it to finish, and export it as FLAC to my Music folder."*
+- *"Convert this 10-track endless-album markdown file into ACE-Flash structured prompts targeting 30 minutes total, then generate Track 1 and tag it under 'Album' and 'Night Drive'."*
+- *"Compose a 60-second dreamy synthwave track at 104 BPM in D minor with analog arpeggios and gated drums, wait for it to finish, and export it as FLAC to my Music folder."*
 - *"Show me all tracks tagged 'Lo-Fi' in narwhallice, load the settings from the newest one, and generate two new seed variations."*
 - *"Rename the 'Drafts' tag to 'Archive' and color it slate."*
 
@@ -191,18 +204,19 @@ Once connected, try asking your agent:
 
 | Capability | Limit / Specification |
 | --- | --- |
-| **Music scope** | Instrumental music only (no lyrics, vocals, audio-to-audio covers, or score editing) |
+| **Music scope** | Instrumental music only (optional tags-only section markers & opt-in wordless textural voice cues; no sung lyrics, vocals, audio-to-audio covers, or score editing) |
 | **Compute acceleration** | Automatic Vulkan GPU selection (Intel Arc, AMD Radeon, NVIDIA) with automatic CPU fallback and manual device selector |
 | **Hardware telemetry** | Zero-privilege live GPU utilization & per-app attribution (Windows PDH), system/engine RAM, memory pressure, and historical pace delta |
-| **Prompt length** | 1 to 2,000 characters |
+| **Prompt budget** | Up to 4,096 Unicode code points combined across caption + optional tags-only lyric slot (4,061 max with default instrumental slot; preserved byte-for-byte) |
+| **Musical cues** | Optional BPM (`30`–`300`), standard major/minor key/scale, and time signature (`2/4`–`12/8`) |
 | **Track duration** | 10 seconds to 10 minutes (5-second steps, with live synthesis-window count display) |
 | **Concurrency** | 1 active generation at a time; 1 active model download at a time |
 | **Seed range** | Random, or fixed integer `0` to `4294967295` |
 | **Advanced controls** | Loop depth `1`–`3`; diffusion steps `1`–`50`; sampler `ab3` or `euler`; optional pre-audio score |
 | **Song title length** | 1 to 120 characters |
-| **Atomic tags** | 1 to 40 characters, case-insensitively unique, 8 curated dark/light color swatches |
-| **Export formats** | Uncompressed 16-bit stereo 48 kHz WAV and lossless FLAC (no GPL/LGPL encoders) |
-| **MCP Operator Seat** | Local loopback only; 32 typed MCP tools; live telemetry & progress; rolling 50-entry activity log; destructive tools off by default |
+| **Atomic tags & playlists** | Atomic tags (1–40 chars, 8 swatches); persistent ordered custom playlists (1–60 chars, 8 swatches, multi-album mixes) |
+| **Export formats** | Uncompressed 16-bit stereo 48 kHz WAV and lossless FLAC — single track or numbered batch Album/Playlist export directly into your Windows Music folder (no GPL/LGPL encoders) |
+| **MCP Operator Seat** | Local loopback only; 45 typed MCP tools + 1 built-in guidance resource; `Off`/`Guidance`/`Auto` ACE structure modes; rolling 50-entry activity log; destructive tools off by default |
 | **CPU thread override** | `0` (automatic) to `64` |
 
 ### Planned Capabilities
@@ -233,7 +247,7 @@ If you use **narwhallice** in your creative work or research:
   author = {Drift Johnson},
   year = {2026},
   url = {https://github.com/MushroomFleet/narwhallice-windows},
-  version = {0.1.6}
+  version = {0.1.8}
 }
 ```
 
