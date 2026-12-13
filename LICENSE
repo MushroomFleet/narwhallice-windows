@@ -1,0 +1,73 @@
+narwhallice for Windows — Binary Software License Agreement
+
+Copyright (c) 2026 Drift Johnson (MushroomFleet). All Rights Reserved.
+Distribution Repository: https://github.com/MushroomFleet/narwhallice-windows
+
+This Software License Agreement ("Agreement") governs your download,
+installation, and use of the compiled Windows binary distributions of
+narwhallice (the "Software"), including NSIS (`.exe`) installers, MSI
+(`.msi`) installers, and installed application binaries published via
+https://github.com/MushroomFleet/narwhallice-windows.
+
+1. GRANT OF LICENSE (FREEWARE BINARY USE)
+   Subject to the terms of this Agreement, the copyright holder grants you a
+   free, personal, worldwide, non-exclusive, non-transferable, revocable
+   license to download, install, and run official, unmodified binary
+   releases of the Software on 64-bit Windows (x86_64) computers that you
+   own or control, for personal, educational, research, or creative music
+   production use.
+
+2. PROPRIETARY SOURCE & RESTRICTIONS
+   The source code, design, and branding of narwhallice are proprietary and
+   all rights not expressly granted in this Agreement are reserved. You may
+   not:
+   (a) sell, rent, lease, sublicense, or commercially redistribute the
+       Software or modified versions of the Software without prior written
+       permission from the copyright holder;
+   (b) re-package, re-sign, or distribute altered copies of the Windows
+       installers (`.exe` / `.msi`) or installed application binaries as
+       official narwhallice releases;
+   (c) remove or obscure copyright notices, third-party notices, or the
+       required ACE Music attribution displayed in the Software; or
+   (d) reverse engineer, decompile, or disassemble the proprietary portions
+       of the Software, except to the extent expressly permitted by
+       applicable law or by the open-source licenses of third-party
+       components listed in THIRD_PARTY_NOTICES.md.
+
+3. THIRD-PARTY OPEN-SOURCE & REDISTRIBUTABLE COMPONENTS
+   The Software bundles permissive open-source software components (Apache
+   License 2.0, MIT License, BSD 2-Clause License, and zlib/libpng License)
+   as well as unmodified Microsoft Windows redistributable runtime
+   components (Microsoft Visual C++ / OpenMP Redistributable DLLs and the
+   Microsoft Edge WebView2 Runtime Bootstrapper). Their copyright notices,
+   applicable Microsoft redistributable references, and full open-source
+   license texts are provided in THIRD_PARTY_NOTICES.md. Nothing in this
+   Agreement restricts your rights under those third-party licenses with
+   respect to those components, and your use of bundled Microsoft runtime
+   components remains subject to Microsoft's applicable license terms.
+
+4. AI MODEL WEIGHTS & GENERATED OUTPUTS
+   The Software does not bundle AI model weights. When you use the
+   Software's first-run setup or Settings to download ACE Music v1 Flash
+   model weights from public model repositories, your use of those weights
+   and any audio generated with them is governed separately by the
+   ACE Music v1 Flash Community License Agreement (including required
+   visible attribution to https://acemusic.ai and restrictions against
+   using the model or its outputs to train other AI models). You are solely
+   responsible for complying with the model license terms.
+
+5. DISCLAIMER OF WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+   YOU ASSUME ALL RISK ARISING OUT OF THE USE OR PERFORMANCE OF THE
+   SOFTWARE.
+
+6. LIMITATION OF LIABILITY
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+   DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+   DAMAGES (INCLUDING, BUT NOT LIMITED TO, LOSS OF DATA, LOSS OF PROFITS,
+   OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT, ARISING IN ANY WAY OUT
+   OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
+   DAMAGE.
